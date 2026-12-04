@@ -32,13 +32,19 @@ def get_all_urls():
 
 def find_url_by_id(url_id):
     with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
-        cur.execute('SELECT id, name, created_at FROM urls WHERE id = %(id)s', {'id': url_id})
+        cur.execute(
+            'SELECT id, name, created_at FROM urls WHERE id = %(id)s',
+            {'id': url_id}
+        )
         return cur.fetchone()
 
 
 def find_url_by_name(name):
     with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
-        cur.execute('SELECT id, name, created_at FROM urls WHERE name = %(name)s', {'name': name})
+        cur.execute(
+            'SELECT id, name, created_at FROM urls WHERE name = %(name)s',
+            {'name': name}
+        )
         return cur.fetchone()
 
 
