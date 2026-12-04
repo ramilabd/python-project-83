@@ -1,4 +1,4 @@
-.PHONY: install setup dev lint start build-css build render-start
+.PHONY: install setup dev lint start build-css build render-start test
 
 install:
 	uv sync
@@ -10,8 +10,11 @@ setup: build
 dev:
 	uv run flask --debug --app page_analyzer:app run
 
+test:
+	uv run pytest
+
 lint:
-	uv run ruff check page_analyzer
+	uv run ruff check page_analyzer tests
 
 PORT ?= 8000
 start:
