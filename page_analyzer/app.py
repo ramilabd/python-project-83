@@ -1,10 +1,12 @@
 import os
 
 import requests
+from dotenv import load_dotenv
 from flask import Flask, abort, flash, redirect, render_template, request, url_for
 
 from page_analyzer import page_checker, repository, url_utils
 
+load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.getenv('SECRET_KEY')
 
