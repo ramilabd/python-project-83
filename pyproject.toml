@@ -1,7 +1,7 @@
 [project]
 name = "hexlet-code"
 version = "0.1.0"
-description = ""Анализатор страниц: проверка сайтов на SEO-пригодность"
+description = "Анализатор страниц: проверка сайтов на SEO-пригодность"
 requires-python = ">=3.14"
 dependencies = [
     "beautifulsoup4>=4.15.0",
