@@ -27,18 +27,23 @@ make install
 
 Создайте файл `.env` в корне проекта:
 
-```SECRET_KEY=любая_случайная_строка```
+```
+SECRET_KEY=любая_случайная_строка
+DATABASE_URL=postgresql://user:password@localhost:5432/page_analyzer
+```
 
-```python
+Сгенерировать значение для `SECRET_KEY`:
+
+```bash
 python3 -c "import secrets; print(secrets.token_hex(16))"
 ```
 
-Создайте таблицы в базе данных:
-
-```DATABASE_URL=postgresql://user:password@localhost:5432/page_analyzer```
+Создайте базу данных и таблицы:
 
 ```bash
-psql -a -d $DATABASE_URL -f database.sql
+createdb page_analyzer
+set -a; source .env; set +a
+psql -a -d "$DATABASE_URL" -f database.sql
 ```
 
 ## Использование
@@ -46,10 +51,12 @@ psql -a -d $DATABASE_URL -f database.sql
 ```bash
 # Запуск в режиме разработки (Flask debug-сервер)
 make dev
+# http://localhost:5000
 
 # Сборка CSS + запуск через gunicorn (как в production)
 make build
 make start
+# http://localhost:8000 (или порт из PORT)
 ```
 
 Приложение будет доступно на http://localhost:8000 (или на порту из `PORT`).
@@ -67,4 +74,4 @@ make start
 
 [Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме.
 
-Этот репозиторий третий проект курса Хекслета: [Python-разработчик](https://ru.hexlet.io/programs/python).
+Этот репозиторий - третий проект курса Хекслета: [Python-разработчик](https://ru.hexlet.io/programs/python).
