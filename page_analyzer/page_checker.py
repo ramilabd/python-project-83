@@ -13,8 +13,8 @@ def check_url(url):
     title_tag = soup.find('title')
     description_tag = soup.find('meta', attrs={'name': 'description'})
 
-    h1 = h1_tag.get_text(strip=True) if h1_tag else ''
-    title = title_tag.get_text(strip=True) if title_tag else ''
+    h1 = ' '.join(h1_tag.get_text().split()) if h1_tag else ''
+    title = ' '.join(title_tag.get_text().split()) if title_tag else ''
     description = description_tag.get('content', '').strip() if description_tag else ''
 
     return {
