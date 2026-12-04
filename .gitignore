@@ -6,3 +6,5 @@ __pycache__/
 node_modules/
 page_analyzer/static/css/style.css
 .idea/
+.coverage
+coverage.xml
