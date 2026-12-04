@@ -5,7 +5,8 @@ import validators
 
 def normalize_url(url):
     parsed = urlparse(url)
-    return f'{parsed.scheme}://{parsed.netloc}'
+    host = parsed.netloc.rsplit('@', 1)[-1]
+    return f'{parsed.scheme}://{host}'.lower()
 
 
 def validate_url(url):
@@ -14,6 +15,7 @@ def validate_url(url):
         errors['url'] = 'URL обязателен'
     elif len(url) > 255:
         errors['url'] = 'URL превышает 255 символов'
-    elif not validators.url(url):
+    elif (urlparse(url).scheme not in ('http', 'https')
+        or not validators.url(url)):
         errors['url'] = 'Некорректный URL'
     return errors
