@@ -1,3 +1,5 @@
+.PHONY: install setup dev lint start build-css build render-start
+
 install:
 	uv sync
 	npm install
